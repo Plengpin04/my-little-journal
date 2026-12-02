@@ -33,6 +33,43 @@
 @media(max-width:760px){.auth-gate{padding:20px}.auth-layout{grid-template-columns:1fr;gap:18px;max-width:440px}.auth-intro{padding:0;text-align:center}.auth-intro .auth-mark{font-size:30px;margin:0}.auth-intro h1{font-size:34px;margin:6px 0}.auth-intro p{display:none}.auth-card{padding:26px 22px}}
 @media(max-width:520px){.top{flex-wrap:wrap}.user-tools{order:3;width:100%;justify-content:flex-end}}
 .entry-image{display:block;max-width:100%;max-height:260px;object-fit:cover;border-radius:6px;margin:10px 0}
+
+/* Real book reader */
+.reader-overlay{position:fixed;inset:0;z-index:15;background:#2c201bd9;overflow:auto;padding:24px 14px;display:none}
+.reader-overlay.open{display:block}
+.reader-wrap{max-width:1050px;margin:0 auto}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;color:#f8ead7;margin-bottom:14px;gap:10px}
+.reader-toolbar button{border:1px solid #d9c4a8;background:#f5ead8;color:#69453d;border-radius:5px;padding:8px 13px}
+.reader-book{background:#704039;padding:16px;border-radius:12px;box-shadow:0 22px 65px #130d0b88}
+.reader-spread{display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:1600px}
+.reader-page{min-height:540px;padding:clamp(20px,4vw,48px);position:relative;color:#49382f;box-shadow:inset 0 0 22px #72543b18;overflow:hidden}
+.reader-page:first-child{border-radius:5px 0 0 5px;box-shadow:inset -16px 0 22px -20px #5c3b2d}
+.reader-page:last-child{border-radius:0 5px 5px 0;box-shadow:inset 16px 0 22px -20px #5c3b2d}
+.reader-page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#9b8060 0.55px,transparent .7px);background-size:6px 6px}
+.reader-page>*{position:relative}
+.reader-page h3{font:600 25px 'Playfair Display',serif;color:#783b43;margin:8px 0 14px}
+.reader-page .reader-date{font-size:11px;letter-spacing:1px;color:#967d68}
+.reader-page .reader-body{white-space:pre-wrap;line-height:2;font-size:15px;min-height:280px}
+.reader-page .reader-photo{max-width:100%;max-height:220px;object-fit:cover;border-radius:4px;margin-top:14px}
+.reader-page .page-no{position:absolute;bottom:17px;left:0;right:0;text-align:center;font:12px 'Playfair Display',serif;color:#a58e76}
+.reader-page.paper-cream{background:#f4ead6}
+.reader-page.paper-ivory{background:#fff8e9}
+.reader-page.paper-rose{background:#f1dfd8}
+.reader-page.paper-parchment{background:#e8d5b8}
+.reader-page.paper-wine{background:#eadbd4}
+.reader-page.style-lined{background-image:repeating-linear-gradient(transparent 0 31px,#b69e8738 32px 33px)}
+.reader-page.style-dotted{background-image:radial-gradient(#9b806052 .8px,transparent .9px);background-size:17px 17px}
+.reader-page.style-vintage{background-image:radial-gradient(ellipse at 8% 10%,#c5a47744,transparent 30%),radial-gradient(ellipse at 90% 88%,#a47a5a33,transparent 32%)}
+.reader-add{display:grid;place-items:center;text-align:center;border:1px dashed #b99e7d;background:#f4ead6;color:#805b4e;cursor:pointer}
+.reader-add b{display:block;font:600 27px 'Playfair Display',serif;margin-bottom:8px}
+.reader-controls{display:flex;justify-content:center;align-items:center;gap:12px;color:#f7ead8;margin:14px 0;flex-wrap:wrap}
+.reader-controls button{border:1px solid #d8c2a5;background:#f6ead8;color:#69453d;border-radius:5px;padding:9px 15px}
+.paper-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.paper-choice{border:1px solid var(--line);border-radius:5px;padding:8px 5px;background:#fff8ec;font-size:11px;text-align:center}
+.paper-choice.selected{outline:2px solid var(--wine);border-color:var(--wine)}
+.paper-sample{height:34px;border-radius:3px;margin-bottom:5px;border:1px solid #c9b59b}
+@media(max-width:700px){.reader-overlay{padding:12px 7px}.reader-book{padding:7px}.reader-spread{grid-template-columns:1fr;gap:8px}.reader-page{min-height:390px;border-radius:5px!important;padding:24px 22px}.reader-page:first-child{display:none}.reader-page:last-child{box-shadow:inset 0 0 18px #72543b18}.paper-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -62,10 +99,11 @@
 <main class="content">
 <section id="page-home"><div class="hero"><div class="eyebrow">YOUR PERSONAL CORNER</div><h2>ทุกเรื่องราวของคุณ<br>มีที่เก็บเสมอ ♡</h2><p>ค่อย ๆ เขียน ค่อย ๆ เติบโต และเก็บช่วงเวลาดี ๆ ไว้ตรงนี้</p></div><div class="stats"><div class="stat"><strong id="stat-books">0</strong><span>สมุดบันทึก</span></div><div class="stat"><strong id="stat-entries">0</strong><span>เรื่องราวที่เขียน</span></div><div class="stat"><strong id="stat-tasks">0</strong><span>สิ่งที่ยังต้องทำ</span></div></div><div class="section-head"><h3>สมุดเล่มโปรด</h3><button class="btn ghost" data-go="books">ดูทั้งหมด →</button></div><div class="books" id="home-books"></div><div class="section-head"><h3>บันทึกล่าสุด</h3><button class="btn ghost" data-go="write">เขียนเพิ่ม +</button></div><div class="panel" id="recent"></div></section>
 <section id="page-books" class="hidden"><div class="section-head"><h3>My Bookshelf</h3><button class="btn" id="add-book">＋ เพิ่มสมุด</button></div><p class="meta">เลือกสมุดที่อยากเปิด แล้วบันทึกเรื่องราวของคุณไว้ข้างใน</p><div class="books" id="all-books"></div></section>
-<section id="page-write" class="hidden"><div class="section-head"><h3 id="write-heading">Write a little story</h3></div><div class="panel formgrid"><div class="field"><label>สมุดบันทึก</label><select id="entry-book"></select></div><div class="field"><label>หัวข้อเรื่องราว</label><input id="entry-title" placeholder="วันนี้มีอะไรเกิดขึ้นบ้าง..."></div><div class="field"><label>วันนี้รู้สึกอย่างไร</label><div class="moods" id="moods"><button class="mood selected" data-mood="😊">😊 ดีใจ</button><button class="mood" data-mood="🥰">🥰 มีความสุข</button><button class="mood" data-mood="😌">😌 สงบ</button><button class="mood" data-mood="🥺">🥺 อ่อนไหว</button><button class="mood" data-mood="😔">😔 เศร้า</button><button class="mood" data-mood="😤">😤 เหนื่อย</button></div></div><div class="field"><label>วันที่</label><input id="entry-date" type="date"></div><div class="field"><label>บันทึกของฉัน</label><textarea id="entry-body" placeholder="Dear diary, ..."></textarea></div><div class="field"><label>รูปภาพ (อัปโหลดเก็บไว้ในบัญชีของคุณ)</label><input id="entry-image" type="file" accept="image/*"></div><button class="btn" id="save-entry">บันทึกเรื่องราว ♡</button></div></section>
+<section id="page-write" class="hidden"><div class="section-head"><h3 id="write-heading">Write a little story</h3></div><div class="panel formgrid"><div class="field"><label>สมุดบันทึก</label><select id="entry-book"></select></div><div class="field"><label>หัวข้อเรื่องราว</label><input id="entry-title" placeholder="วันนี้มีอะไรเกิดขึ้นบ้าง..."></div><div class="field"><label>วันนี้รู้สึกอย่างไร</label><div class="moods" id="moods"><button class="mood selected" data-mood="😊">😊 ดีใจ</button><button class="mood" data-mood="🥰">🥰 มีความสุข</button><button class="mood" data-mood="😌">😌 สงบ</button><button class="mood" data-mood="🥺">🥺 อ่อนไหว</button><button class="mood" data-mood="😔">😔 เศร้า</button><button class="mood" data-mood="😤">😤 เหนื่อย</button></div></div><div class="field"><label>วันที่</label><input id="entry-date" type="date"></div><div class="field"><label>บันทึกของฉัน</label><textarea id="entry-body" placeholder="Dear diary, ..."></textarea></div><div class="field"><label>รูปภาพ (อัปโหลดเก็บไว้ในบัญชีของคุณ)</label><input id="entry-image" type="file" accept="image/*"></div><div class="field"><label>เลือกสีและรูปแบบกระดาษ</label><div class="paper-options" id="paper-options"></div></div><button class="btn" id="save-entry">บันทึกเรื่องราว ♡</button></div></section>
 <section id="page-tasks" class="hidden"><div class="section-head"><h3>Little To-do List</h3></div><div class="panel"><div style="display:flex;gap:8px"><input id="task-input" placeholder="เพิ่มสิ่งที่อยากทำ..." style="flex:1;min-width:0;border:1px solid var(--line);background:#fffaf1;border-radius:5px;padding:10px"><button class="btn" id="add-task">เพิ่ม</button></div><div id="task-list"></div></div></section>
 <section id="page-memories" class="hidden"><div class="section-head"><h3>Memory Archive ♡</h3></div><p class="meta">เรื่องราวทั้งหมดที่คุณเคยเขียน จะถูกรวบรวมไว้ตรงนี้</p><div class="panel" id="archive"></div></section>
 </main></div><footer>MADE WITH LOVE · MY LITTLE JOURNAL</footer></div>
+<div class="reader-overlay" id="reader-overlay"><div class="reader-wrap"><div class="reader-toolbar"><button id="reader-close">← กลับไปชั้นหนังสือ</button><span id="reader-title">My Diary</span></div><div class="reader-book"><div class="reader-spread" id="reader-spread"></div></div><div class="reader-controls"><button id="reader-prev">← ก่อนหน้า</button><span id="reader-counter"></span><button id="reader-next">หน้าถัดไป →</button></div></div></div>
 <div class="modal hidden" id="modal"><div class="dialog"><h3 id="modal-title">เพิ่มสมุดเล่มใหม่</h3><div class="formgrid"><div class="field"><label>ชื่อสมุด</label><input id="book-name" placeholder="เช่น My daily life"></div><div class="field"><label>คำอธิบายสั้น ๆ</label><input id="book-desc" placeholder="เรื่องราวในแต่ละวัน"></div><div class="field"><label>สีปกสมุด</label><div class="colors" id="colors"></div></div></div><div class="dialog-actions"><button class="btn ghost" id="cancel-modal">ยกเลิก</button><button class="btn" id="confirm-book">สร้างสมุด</button></div></div></div>
 <script>
 
@@ -73,7 +111,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const palette=['#783b43','#9b6b50','#69745e','#667b82','#9a8290','#b08a53'];
 const supabaseClient=window.supabase.createClient('https://sgpyslvcwomocfjcwyar.supabase.co','sb_publishable_URx_Q78EDWO-GinKj-QoPA_8KqIAo5w');
 const key='myLittleJournal_v1';
-let data={books:[],entries:[],tasks:[]}, mood='😊', selectedColor=palette[0], editing=null, imageFile=null, currentUser=null, authMode='login', loadingUser=null;
+let data={books:[],entries:[],tasks:[]}, mood='😊', selectedColor=palette[0], editing=null, imageFile=null, currentUser=null, authMode='login', loadingUser=null, paperColor='cream', paperStyle='plain', readerBook=null, readerPage=0;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateNow=()=>new Date().toISOString().slice(0,10);
 $('#today').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -202,7 +240,7 @@ async function loadData(user){
     if(error)throw error; books=created||[];
   }
   data.books=books.map(b=>({id:b.id,name:b.name,desc:b.description,color:b.cover_color}));
-  data.entries=await Promise.all((entriesResult.data||[]).map(async e=>({id:e.id,book:e.book_id,title:e.title,body:e.body,date:e.entry_date,mood:e.mood,image:e.image_path,imageUrl:await signedImage(e.image_path)})));
+  data.entries=await Promise.all((entriesResult.data||[]).map(async e=>({id:e.id,book:e.book_id,title:e.title,body:e.body,date:e.entry_date,mood:e.mood,image:e.image_path,imageUrl:await signedImage(e.image_path),paperColor:e.paper_color||'cream',paperStyle:e.paper_style||'plain'})));
   data.tasks=(tasksResult.data||[]).map(t=>({id:t.id,text:t.task_text,done:t.is_done}));
   render();
 }
@@ -250,7 +288,7 @@ function render(){
   $('#recent').innerHTML=data.entries.length?[...data.entries].slice(0,3).map(entryCard).join(''):'<div class="empty">ยังไม่มีบันทึกเลย มาเขียนเรื่องราวแรกกันนะ ♡</div>';
   $('#archive').innerHTML=data.entries.length?[...data.entries].map(entryCard).join(''):'<div class="empty">ความทรงจำของคุณจะปรากฏที่นี่</div>';
   $('#task-list').innerHTML=data.tasks.length?data.tasks.map(t=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask(\''+esc(t.id)+'\')"><span>'+esc(t.text)+'</span><button onclick="removeTask(\''+esc(t.id)+'\')">×</button></div>').join(''):'<div class="empty">ยังไม่มีสิ่งที่ต้องทำ พักผ่อนได้เลย ♡</div>';
-  all('[data-open-book]').forEach(el=>el.onclick=()=>{const id=el.dataset.openBook;go('memories');$('#archive').innerHTML=data.entries.filter(e=>e.book===id).map(entryCard).join('')||'<div class="empty">สมุดเล่มนี้ยังว่างอยู่</div>'});
+  all('[data-open-book]').forEach(el=>el.onclick=()=>openBook(el.dataset.openBook));
   ['#quick-add','#quick-add2'].forEach(s=>{const el=$(s);if(el)el.onclick=openModal});
   fillBooks();
 }
@@ -289,7 +327,7 @@ $('#save-entry').onclick=async()=>{
   let imagePath=editing?(data.entries.find(e=>e.id===editing)?.image||null):null;
   try{
     if(imageFile)imagePath=await uploadImage(imageFile);
-    const payload={user_id:currentUser.id,book_id:bookId,title,body,mood,entry_date:$('#entry-date').value||dateNow(),image_path:imagePath};
+    const payload={user_id:currentUser.id,book_id:bookId,title,body,mood,entry_date:$('#entry-date').value||dateNow(),image_path:imagePath,paper_color:paperColor,paper_style:paperStyle};
     let saved;
     if(editing){
       const {data:row,error}=await supabaseClient.from('journal_entries').update(payload).eq('id',editing).select().single();
@@ -298,7 +336,7 @@ $('#save-entry').onclick=async()=>{
       const {data:row,error}=await supabaseClient.from('journal_entries').insert(payload).select().single();
       if(error)throw error;saved=row;
     }
-    const item={id:saved.id,book:saved.book_id,title:saved.title,body:saved.body,date:saved.entry_date,mood:saved.mood,image:saved.image_path,imageUrl:await signedImage(saved.image_path)};
+    const item={id:saved.id,book:saved.book_id,title:saved.title,body:saved.body,date:saved.entry_date,mood:saved.mood,image:saved.image_path,imageUrl:await signedImage(saved.image_path),paperColor:saved.paper_color||paperColor,paperStyle:saved.paper_style||paperStyle};
     if(editing)data.entries=data.entries.map(e=>e.id===editing?item:e);else data.entries.unshift(item);
     editing=null;imageFile=null;$('#entry-title').value='';$('#entry-body').value='';$('#entry-image').value='';$('#entry-date').value=dateNow();$('#write-heading').textContent='Write a little story';
     render();go('memories');
@@ -306,7 +344,7 @@ $('#save-entry').onclick=async()=>{
 };
 window.editEntry=async id=>{
   const e=data.entries.find(x=>x.id===id);if(!e)return;
-  editing=id;imageFile=null;go('write');fillBooks();$('#entry-book').value=e.book;$('#entry-title').value=e.title;$('#entry-body').value=e.body;$('#entry-date').value=e.date;mood=e.mood;
+  editing=id;imageFile=null;paperColor=e.paperColor||'cream';paperStyle=e.paperStyle||'plain';go('write');renderPaperOptions();fillBooks();$('#entry-book').value=e.book;$('#entry-title').value=e.title;$('#entry-body').value=e.body;$('#entry-date').value=e.date;mood=e.mood;
   $('#entry-image').value='';$('#write-heading').textContent='Edit your story';
   all('[data-mood]').forEach(x=>x.classList.toggle('selected',x.dataset.mood===mood));
 };
@@ -337,6 +375,46 @@ window.removeTask=async id=>{
   if(error)return alert('ลบไม่สำเร็จ: '+error.message);
   data.tasks=data.tasks.filter(x=>x.id!==id);render();
 };
+
+const paperColors=[['cream','ครีมเก่า','#f4ead6'],['ivory','งาช้าง','#fff8e9'],['rose','ชมพูหม่น','#f1dfd8'],['parchment','กระดาษเก่า','#e8d5b8'],['wine','ไวน์โรส','#eadbd4']];
+const paperStyles=[['plain','เรียบ'],['lined','มีเส้น'],['dotted','จุดไข่ปลา'],['vintage','ขอบเก่า']];
+function renderPaperOptions(){
+ const root=$('#paper-options');if(!root)return;
+ root.innerHTML=paperColors.map(([id,label,color])=>'<button type="button" class="paper-choice '+(paperColor===id?'selected':'')+'" data-paper-color="'+id+'"><div class="paper-sample" style="background:'+color+'"></div>'+label+'</button>').join('')+
+ paperStyles.map(([id,label])=>'<button type="button" class="paper-choice '+(paperStyle===id?'selected':'')+'" data-paper-style="'+id+'"><div class="paper-sample" style="background-color:#f4ead6;background-image:'+(id==='lined'?'repeating-linear-gradient(transparent 0 8px,#b69e8755 9px 10px)':id==='dotted'?'radial-gradient(#9b806077 .8px,transparent .9px)':'radial-gradient(ellipse at 10% 10%,#c5a47766,transparent 40%)')+';background-size:'+(id==='dotted'?'10px 10px':'auto')+'"></div>'+label+'</button>').join('');
+ all('[data-paper-color]').forEach(b=>b.onclick=()=>{paperColor=b.dataset.paperColor;renderPaperOptions()});
+ all('[data-paper-style]').forEach(b=>b.onclick=()=>{paperStyle=b.dataset.paperStyle;renderPaperOptions()});
+}
+function openBook(id){
+ const book=data.books.find(b=>b.id===id);if(!book)return;
+ readerBook=id;readerPage=0;$('#reader-title').textContent=book.name;
+ $('#reader-overlay').classList.add('open');renderReader();
+}
+function renderReader(){
+ const entries=data.entries.filter(e=>e.book===readerBook).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const total=Math.max(1,Math.ceil(entries.length/2)+1);
+ readerPage=Math.max(0,Math.min(readerPage,total-1));
+ const left=entries[readerPage*2],right=entries[readerPage*2+1];
+ const page=(e,n)=>{if(!e)return '<div class="reader-page paper-cream style-plain"><div class="page-no">'+n+'</div></div>';
+ const color='paper-'+(e.paperColor||'cream'),style='style-'+(e.paperStyle||'plain'),photo=e.imageUrl?'<img class="reader-photo" src="'+esc(e.imageUrl)+'" alt="รูปในบันทึก">':'';
+ return '<article class="reader-page '+color+' '+style+'"><div class="reader-date">'+esc(e.date)+'　'+esc(e.mood||'♡')+'</div><h3>'+esc(e.title||'A little memory')+'</h3><div class="reader-body">'+esc(e.body||'')+'</div>'+photo+'<div class="page-no">'+n+'</div><button class="btn ghost" style="margin-top:18px" onclick="editEntry(\''+esc(e.id)+'\');closeReader()">แก้ไขหน้านี้</button></article>'};
+ let html=page(left,readerPage*2+1);
+ html+=right?page(right,readerPage*2+2):'<div class="reader-page reader-add" id="reader-add"><div><b>＋ เพิ่มบันทึกใหม่</b><span>เขียนเรื่องราวลงในสมุดเล่มนี้</span><p>✧</p></div></div>';
+ if(entries.length===0)html='<div class="reader-page reader-add" id="reader-add"><div><b>＋ เริ่มเขียนบันทึกแรก</b><span>สมุดเล่มนี้ยังว่างอยู่</span><p>✧</p></div></div><div class="reader-page paper-cream style-vintage"><div class="page-no">♡</div></div>';
+ $('#reader-spread').innerHTML=html;
+ const add=$('#reader-add');if(add)add.onclick=()=>{closeReader();go('write');fillBooks();$('#entry-book').value=readerBook;editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions();};
+ $('#reader-counter').textContent='หน้า '+(readerPage+1)+' / '+total;
+ $('#reader-prev').disabled=readerPage===0;$('#reader-next').disabled=readerPage>=total-1;
+}
+function closeReader(){$('#reader-overlay').classList.remove('open')}
+$('#reader-close').onclick=closeReader;
+$('#reader-prev').onclick=()=>{readerPage--;renderReader()};
+$('#reader-next').onclick=()=>{readerPage++;renderReader()};
+$('#reader-overlay').addEventListener('click',e=>{if(e.target.id==='reader-overlay')closeReader()});
+$('#entry-book').addEventListener('change',()=>{});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page="write"]');if(b){editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions()}});
+
+renderPaperOptions();
 render();
 initAuth().catch(e=>{console.error(e);setAuthMessage('เชื่อมต่อ Supabase ไม่สำเร็จ: '+e.message)});
 
