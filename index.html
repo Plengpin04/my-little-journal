@@ -125,16 +125,24 @@ async function importLegacy(local,user){
   if(!oldBooks.length&&!oldEntries.length&&!oldTasks.length)return false;
   localStorage.setItem('myLittleJournal_backup_'+user.id,JSON.stringify(local));
   const idMap={};
+  const {data:existingBooks,error:existingError}=await supabaseClient.from('journal_books').select('*').eq('user_id',user.id);
+  if(existingError)throw existingError;
+  const byName=new Map((existingBooks||[]).map(b=>[b.name,b]));
   for(const b of oldBooks){
-    const {data:row,error}=await supabaseClient.from('journal_books').insert({user_id:user.id,name:b.name||'My Diary',description:b.desc||'',cover_color:b.color||palette[0]}).select().single();
-    if(error)throw error; idMap[b.id]=row.id;
+    const name=b.name||'My Diary';
+    const existing=byName.get(name);
+    if(existing){idMap[b.id]=existing.id;continue}
+    const {data:row,error}=await supabaseClient.from('journal_books').insert({user_id:user.id,name,description:b.desc||'',cover_color:b.color||palette[0]}).select().single();
+    if(error)throw error; idMap[b.id]=row.id; byName.set(name,row);
   }
-  if(!Object.keys(idMap).length){
+  if(!Object.keys(idMap).length&&!byName.size){
     const {data:rows,error}=await supabaseClient.from('journal_books').insert([
       {user_id:user.id,name:'My Diary',description:'เรื่องราวในทุก ๆ วัน',cover_color:palette[0]},
       {user_id:user.id,name:'Little Memories',description:'ช่วงเวลาที่อยากจดจำ',cover_color:palette[2]}
     ]).select();
     if(error)throw error; rows.forEach((b,i)=>idMap[i]=b.id);
+  } else if(!Object.keys(idMap).length) {
+    idMap.default=[...byName.values()][0].id;
   }
   for(const e of oldEntries){
     let image_path=null;
@@ -163,14 +171,15 @@ async function loadData(user){
   if(entriesResult.error)throw entriesResult.error;
   if(tasksResult.error)throw tasksResult.error;
   let books=booksResult.data||[];
-  if(!books.length){
-    const local=JSON.parse(localStorage.getItem(key)||'null');
-    if(local&&(local.entries||[]).length+(local.tasks||[]).length>0 || local&&(local.books||[]).length>2){
-      if(confirm('พบข้อมูลบันทึกที่เคยเก็บไว้ในเบราว์เซอร์เครื่องนี้ ต้องการนำเข้าบัญชีใหม่ไหมคะ? ข้อมูลเดิมจะถูกเก็บสำรองไว้ในเครื่องนี้ด้วย')){
-        await importLegacy(local,user);
-        return loadData(user);
-      }
+  const local=JSON.parse(localStorage.getItem(key)||'null');
+  const hasLocalContent=!!(local&&(((local.entries||[]).length+(local.tasks||[]).length)>0||(local.books||[]).length>2));
+  if(hasLocalContent&&(entriesResult.data||[]).length===0&&(tasksResult.data||[]).length===0){
+    if(confirm('พบข้อมูลบันทึกที่เคยเก็บไว้ในเบราว์เซอร์เครื่องนี้ ต้องการนำเข้าบัญชีใหม่ไหมคะ? ข้อมูลเดิมจะถูกเก็บสำรองไว้ในเครื่องนี้ด้วย')){
+      await importLegacy(local,user);
+      return loadData(user);
     }
+  }
+  if(!books.length){
     const {data:created,error}=await supabaseClient.from('journal_books').insert([
       {user_id:user.id,name:'My Diary',description:'เรื่องราวในทุก ๆ วัน',cover_color:palette[0]},
       {user_id:user.id,name:'Little Memories',description:'ช่วงเวลาที่อยากจดจำ',cover_color:palette[2]}
