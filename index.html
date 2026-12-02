@@ -266,7 +266,7 @@ function go(page){
   all('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
   $('#page-'+page).classList.remove('hidden');
   all('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  if(page==='write')fillBooks();
+  if(page==='write'){fillBooks();renderPaperOptions();}
 }
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
