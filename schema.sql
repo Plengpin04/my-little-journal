@@ -66,8 +66,8 @@ using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
 grant usage on schema public to authenticated;
-revoke all on public.journal_books, public.journal_entries, public.journal_tasks from anon;
-grant select, insert, update, delete on public.journal_books, public.journal_entries, public.journal_tasks to authenticated;
+revoke all on table public.journal_books, public.journal_entries, public.journal_tasks from public, anon, authenticated;
+grant select, insert, update, delete on table public.journal_books, public.journal_entries, public.journal_tasks to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('journal-images', 'journal-images', false, 8388608, array['image/jpeg','image/png','image/webp','image/gif'])
