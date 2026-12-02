@@ -1,19 +1,46 @@
 # My Little Journal
 
-A responsive vintage-style personal journal starter (cream, warm brown and wine red).
+A vintage scrapbook-style personal journal in warm cream, brown, and wine-red tones.
 
-## Current starter
-- Bookshelf with custom book names, descriptions and cover colors
-- Daily journal entries with date and mood
-- To-do list
-- Memory archive, edit and delete
-- Responsive mobile layout
+## Current setup
 
-## Run locally
-Open `index.html` in a browser, or deploy the repository as a static site (for example GitHub Pages).
+- Frontend: static HTML/CSS/JavaScript in `index.html`.
+- Authentication: Supabase Auth (email + password).
+- Database: Supabase Postgres.
+- Image uploads: private Supabase Storage bucket `journal-images`.
+- Data privacy: Row Level Security (RLS) restricts books, entries, tasks, and image files to their owner.
+- Supabase project region: Singapore (`ap-southeast-1`).
 
-## Important data note
-This starter currently saves data in the browser's `localStorage`. It is local to the browser/device and is not yet synced between devices or accounts. Clearing browser data can remove it. Image attachments are currently read locally and limited to 1.2 MB; persistent image storage is not configured yet.
+## Features
 
-## Optional database schema
-`schema.sql` contains a Supabase schema with row-level security policies for books, entries and tasks. It is not connected to this frontend yet. To add accounts and cross-device sync, create a Supabase project, run the SQL, then integrate Supabase Auth/Storage and the client using only the project's publishable/anon key. Never put a service-role key in browser code.
+- Sign up, sign in, and sign out.
+- Multiple journals with custom names, descriptions, and cover colors.
+- Journal entries with date, mood, title, body, and an optional image.
+- To-do checklist.
+- Memory archive with edit and delete.
+- Responsive layout for phones and desktops.
+- Existing browser-only journal data can be imported after signing in. A backup copy is kept in that browser's local storage.
+
+## Supabase configuration
+
+The frontend uses the project's **publishable key**, which is designed for public clients. Never put a Supabase secret key or `service_role` key in this repository.
+
+The project schema is documented in `schema.sql` and has already been applied to the hosted Supabase project.
+
+Project URL: `https://sgpyslvcwomocfjcwyar.supabase.co`
+
+The Supabase JS client is loaded from jsDelivr with a pinned version.
+
+## First use
+
+1. Open the website.
+2. Create an account with an email address and a password of at least 6 characters.
+3. If email confirmation is enabled, open the confirmation email before signing in.
+4. Your books, entries, tasks, and uploaded images are saved to your account and can be accessed on another device after signing in.
+
+## Important notes
+
+- This repository is separate from BookHub and the Funeral Care application.
+- The site must be deployed to a static host (for example, GitHub Pages or Vercel) before it has a public website URL.
+- Supabase Free Plan quotas and inactivity pausing policies apply. Check the Supabase dashboard for current usage.
+- If you already used the earlier browser-only version, sign in on the same browser and accept the import prompt to transfer local entries and tasks. The old browser copy is retained as a backup.
