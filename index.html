@@ -56,7 +56,7 @@
 <div class="modal hidden" id="modal"><div class="dialog"><h3 id="modal-title">เพิ่มสมุดเล่มใหม่</h3><div class="formgrid"><div class="field"><label>ชื่อสมุด</label><input id="book-name" placeholder="เช่น My daily life"></div><div class="field"><label>คำอธิบายสั้น ๆ</label><input id="book-desc" placeholder="เรื่องราวในแต่ละวัน"></div><div class="field"><label>สีปกสมุด</label><div class="colors" id="colors"></div></div></div><div class="dialog-actions"><button class="btn ghost" id="cancel-modal">ยกเลิก</button><button class="btn" id="confirm-book">สร้างสมุด</button></div></div></div>
 <script>
 
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const palette=['#783b43','#9b6b50','#69745e','#667b82','#9a8290','#b08a53'];
 const supabaseClient=window.supabase.createClient('https://sgpyslvcwomocfjcwyar.supabase.co','sb_publishable_URx_Q78EDWO-GinKj-QoPA_8KqIAo5w');
 const key='myLittleJournal_v1';
@@ -201,13 +201,13 @@ async function initAuth(){
   else showSignedOut();
 }
 function go(page){
-  $('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
+  all('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
   $('#page-'+page).classList.remove('hidden');
-  $('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  all('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
   if(page==='write')fillBooks();
 }
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 function bookCard(b){
   const count=data.entries.filter(e=>e.book===b.id).length;
   return '<div class="book" data-open-book="'+esc(b.id)+'" style="background:'+esc(b.color)+'"><div class="orn">✧</div><div><h4>'+esc(b.name)+'</h4><small>'+esc(b.desc||'A little collection')+'</small></div><div class="count">'+count+' STORIES　·　OPEN ↗</div></div>';
@@ -226,7 +226,7 @@ function render(){
   $('#recent').innerHTML=data.entries.length?[...data.entries].slice(0,3).map(entryCard).join(''):'<div class="empty">ยังไม่มีบันทึกเลย มาเขียนเรื่องราวแรกกันนะ ♡</div>';
   $('#archive').innerHTML=data.entries.length?[...data.entries].map(entryCard).join(''):'<div class="empty">ความทรงจำของคุณจะปรากฏที่นี่</div>';
   $('#task-list').innerHTML=data.tasks.length?data.tasks.map(t=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask(\''+esc(t.id)+'\')"><span>'+esc(t.text)+'</span><button onclick="removeTask(\''+esc(t.id)+'\')">×</button></div>').join(''):'<div class="empty">ยังไม่มีสิ่งที่ต้องทำ พักผ่อนได้เลย ♡</div>';
-  $('[data-open-book]').forEach(el=>el.onclick=()=>{const id=el.dataset.openBook;go('memories');$('#archive').innerHTML=data.entries.filter(e=>e.book===id).map(entryCard).join('')||'<div class="empty">สมุดเล่มนี้ยังว่างอยู่</div>'});
+  all('[data-open-book]').forEach(el=>el.onclick=()=>{const id=el.dataset.openBook;go('memories');$('#archive').innerHTML=data.entries.filter(e=>e.book===id).map(entryCard).join('')||'<div class="empty">สมุดเล่มนี้ยังว่างอยู่</div>'});
   ['#quick-add','#quick-add2'].forEach(s=>{const el=$(s);if(el)el.onclick=openModal});
   fillBooks();
 }
@@ -238,7 +238,7 @@ function fillBooks(){
 function openModal(){
   $('#modal').classList.remove('hidden');$('#book-name').value='';$('#book-desc').value='';selectedColor=palette[0];
   $('#colors').innerHTML=palette.map(c=>'<button class="swatch '+(c===selectedColor?'selected':'')+'" style="background:'+c+'" data-color="'+c+'"></button>').join('');
-  $('[data-color]').forEach(b=>b.onclick=()=>{selectedColor=b.dataset.color;$('[data-color]').forEach(x=>x.classList.toggle('selected',x===b))});
+  all('[data-color]').forEach(b=>b.onclick=()=>{selectedColor=b.dataset.color;all('[data-color]').forEach(x=>x.classList.toggle('selected',x===b))});
 }
 $('#add-book').onclick=openModal;$('#cancel-modal').onclick=()=>$('#modal').classList.add('hidden');
 $('#confirm-book').onclick=async()=>{
@@ -251,7 +251,7 @@ $('#confirm-book').onclick=async()=>{
 };
 $('#moods').onclick=e=>{
   const b=e.target.closest('[data-mood]');if(!b)return;mood=b.dataset.mood;
-  $('[data-mood]').forEach(x=>x.classList.toggle('selected',x===b));
+  all('[data-mood]').forEach(x=>x.classList.toggle('selected',x===b));
 };
 $('#entry-image').onchange=e=>{
   const f=e.target.files[0];imageFile=f||null;
@@ -284,7 +284,7 @@ window.editEntry=async id=>{
   const e=data.entries.find(x=>x.id===id);if(!e)return;
   editing=id;imageFile=null;go('write');fillBooks();$('#entry-book').value=e.book;$('#entry-title').value=e.title;$('#entry-body').value=e.body;$('#entry-date').value=e.date;mood=e.mood;
   $('#entry-image').value='';$('#write-heading').textContent='Edit your story';
-  $('[data-mood]').forEach(x=>x.classList.toggle('selected',x.dataset.mood===mood));
+  all('[data-mood]').forEach(x=>x.classList.toggle('selected',x.dataset.mood===mood));
 };
 window.deleteEntry=async id=>{
   if(!confirm('ลบบันทึกนี้ใช่ไหม?'))return;
