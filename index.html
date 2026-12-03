@@ -70,6 +70,28 @@
 .paper-sample{height:34px;border-radius:3px;margin-bottom:5px;border:1px solid #c9b59b}
 @media(max-width:700px){.reader-overlay{padding:12px 7px}.reader-book{padding:7px}.reader-spread{grid-template-columns:1fr;gap:8px}.reader-page{min-height:390px;border-radius:5px!important;padding:24px 22px}.reader-page:first-child{display:none}.reader-page:last-child{box-shadow:inset 0 0 18px #72543b18}.paper-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* Physical paper-turn animation */
+.reader-spread{position:relative;transform-style:preserve-3d;overflow:visible}
+.flip-leaf{position:absolute;z-index:8;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;pointer-events:none}
+.flip-leaf.turning-next{transform:rotateY(0deg)}
+.flip-leaf.turning-prev{left:0;transform-origin:right center;transform:rotateY(-180deg)}
+.flip-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-face .reader-page{height:100%;min-height:540px;border-radius:0!important}
+.flip-front{transform:rotateY(0deg);box-shadow:inset 12px 0 18px -18px #39241c}
+.flip-back{transform:rotateY(180deg);box-shadow:inset -12px 0 18px -18px #39241c}
+.flip-leaf.turning-next.animate{transform:rotateY(-180deg);transition:transform .78s cubic-bezier(.22,.7,.18,1)}
+.flip-leaf.turning-prev.animate{transform:rotateY(0deg);transition:transform .78s cubic-bezier(.22,.7,.18,1)}
+.reader-book{perspective:2200px}
+.reader-page{background-color:#f4ead6}
+.reader-page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff7e522 0%,transparent 25%,#6b49300b 100%);mix-blend-mode:multiply}
+@media(max-width:700px){
+ .reader-spread{perspective:1400px}
+ .flip-leaf{left:0;width:100%;transform-origin:left center}
+ .flip-leaf.turning-prev{left:0;transform-origin:left center}
+ .flip-face .reader-page{min-height:390px}
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -408,8 +430,27 @@ function renderReader(){
 }
 function closeReader(){$('#reader-overlay').classList.remove('open')}
 $('#reader-close').onclick=closeReader;
-$('#reader-prev').onclick=()=>{readerPage--;renderReader()};
-$('#reader-next').onclick=()=>{readerPage++;renderReader()};
+function turnReader(direction){
+ const entries=data.entries.filter(e=>e.book===readerBook).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const total=Math.max(1,Math.ceil(entries.length/2)+1);
+ const target=readerPage+direction;
+ if(target<0||target>=total)return;
+ const currentRight=entries[readerPage*2+1];
+ const nextLeft=entries[target*2];
+ const face=(e,n)=>{
+  if(!e)return '<article class="reader-page paper-cream style-plain"><div class="page-no">'+n+'</div></article>';
+  const photo=e.imageUrl?'<img class="reader-photo" src="'+esc(e.imageUrl)+'" alt="รูปในบันทึก">':'';
+  return '<article class="reader-page paper-'+(e.paperColor||'cream')+' style-'+(e.paperStyle||'plain')+'"><div class="reader-date">'+esc(e.date)+'　'+esc(e.mood||'♡')+'</div><h3>'+esc(e.title||'A little memory')+'</h3><div class="reader-body">'+esc(e.body||'')+'</div>'+photo+'<div class="page-no">'+(target*2+1)+'</div></article>';
+ };
+ const leaf=document.createElement('div');
+ leaf.className='flip-leaf '+(direction>0?'turning-next':'turning-prev');
+ leaf.innerHTML='<div class="flip-face flip-front">'+face(direction>0?currentRight:nextLeft,direction>0?readerPage*2+2:target*2+1)+'</div><div class="flip-face flip-back">'+face(direction>0?nextLeft:currentRight,direction>0?target*2+1:readerPage*2+2)+'</div>';
+ $('#reader-spread').appendChild(leaf);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('animate')));
+ setTimeout(()=>{readerPage=target;renderReader()},790);
+}
+$('#reader-prev').onclick=()=>turnReader(-1);
+$('#reader-next').onclick=()=>turnReader(1);
 $('#reader-overlay').addEventListener('click',e=>{if(e.target.id==='reader-overlay')closeReader()});
 $('#entry-book').addEventListener('change',()=>{});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page="write"]');if(b){editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions()}});
