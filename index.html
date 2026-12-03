@@ -34,67 +34,43 @@
 @media(max-width:520px){.top{flex-wrap:wrap}.user-tools{order:3;width:100%;justify-content:flex-end}}
 .entry-image{display:block;max-width:100%;max-height:260px;object-fit:cover;border-radius:6px;margin:10px 0}
 
-/* Real book reader */
-.reader-overlay{position:fixed;inset:0;z-index:15;background:#2c201bd9;overflow:auto;padding:24px 14px;display:none}
+/* Realistic book and draggable paper pages */
+.reader-overlay{position:fixed;inset:0;z-index:15;background:#2c201bf2;overflow:auto;padding:18px 12px;display:none}
 .reader-overlay.open{display:block}
-.reader-wrap{max-width:1050px;margin:0 auto}
+.reader-wrap{max-width:1100px;margin:0 auto}
 .reader-toolbar{display:flex;align-items:center;justify-content:space-between;color:#f8ead7;margin-bottom:14px;gap:10px}
-.reader-toolbar button{border:1px solid #d9c4a8;background:#f5ead8;color:#69453d;border-radius:5px;padding:8px 13px}
-.reader-book{background:#704039;padding:16px;border-radius:12px;box-shadow:0 22px 65px #130d0b88}
-.reader-spread{display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:1600px}
-.reader-page{min-height:540px;padding:clamp(20px,4vw,48px);position:relative;color:#49382f;box-shadow:inset 0 0 22px #72543b18;overflow:hidden}
-.reader-page:first-child{border-radius:5px 0 0 5px;box-shadow:inset -16px 0 22px -20px #5c3b2d}
-.reader-page:last-child{border-radius:0 5px 5px 0;box-shadow:inset 16px 0 22px -20px #5c3b2d}
-.reader-page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#9b8060 0.55px,transparent .7px);background-size:6px 6px}
-.reader-page>*{position:relative}
-.reader-page h3{font:600 25px 'Playfair Display',serif;color:#783b43;margin:8px 0 14px}
-.reader-page .reader-date{font-size:11px;letter-spacing:1px;color:#967d68}
-.reader-page .reader-body{white-space:pre-wrap;line-height:2;font-size:15px;min-height:280px}
-.reader-page .reader-photo{max-width:100%;max-height:220px;object-fit:cover;border-radius:4px;margin-top:14px}
-.reader-page .page-no{position:absolute;bottom:17px;left:0;right:0;text-align:center;font:12px 'Playfair Display',serif;color:#a58e76}
-.reader-page.paper-cream{background:#f4ead6}
-.reader-page.paper-ivory{background:#fff8e9}
-.reader-page.paper-rose{background:#f1dfd8}
-.reader-page.paper-parchment{background:#e8d5b8}
-.reader-page.paper-wine{background:#eadbd4}
-.reader-page.style-lined{background-image:repeating-linear-gradient(transparent 0 31px,#b69e8738 32px 33px)}
-.reader-page.style-dotted{background-image:radial-gradient(#9b806052 .8px,transparent .9px);background-size:17px 17px}
-.reader-page.style-vintage{background-image:radial-gradient(ellipse at 8% 10%,#c5a47744,transparent 30%),radial-gradient(ellipse at 90% 88%,#a47a5a33,transparent 32%)}
-.reader-add{display:grid;place-items:center;text-align:center;border:1px dashed #b99e7d;background:#f4ead6;color:#805b4e;cursor:pointer}
-.reader-add b{display:block;font:600 27px 'Playfair Display',serif;margin-bottom:8px}
+.reader-toolbar button,.reader-controls button{border:1px solid #d9c4a8;background:#f5ead8;color:#69453d;border-radius:5px;padding:9px 14px}
+.reader-book{width:min(96vw,1000px);height:min(76vh,680px);min-height:420px;margin:auto;background:#704039;padding:14px;border-radius:12px;box-shadow:0 22px 65px #130d0b88}
+.reader-spread{width:100%;height:100%;position:relative}
+.reader-spread .page{background:#f4ead6;color:#49382f;overflow:hidden;box-shadow:inset 0 0 22px #72543b18}
+.reader-spread .page-content{height:100%;width:100%;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden;background-image:radial-gradient(#9b80601b .6px,transparent .8px);background-size:7px 7px}
+.reader-spread .page-content:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff7e522 0%,transparent 25%,#6b49300b 100%)}
+.reader-spread .page-content>*{position:relative;z-index:1}
+.reader-spread h3{font:600 25px 'Playfair Display',serif;color:#783b43;margin:8px 0 14px}
+.reader-spread .reader-date{font-size:11px;letter-spacing:1px;color:#967d68}
+.reader-spread .reader-body{white-space:pre-wrap;line-height:2;font-size:15px;min-height:220px}
+.reader-spread .reader-photo{max-width:100%;max-height:220px;object-fit:cover;border-radius:4px;margin-top:14px}
+.reader-spread .page-no{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:12px 'Playfair Display',serif;color:#a58e76}
+.flip-cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f8ead7;background:linear-gradient(135deg,#704039,#8c554a 55%,#58352f);border:7px double #c4a37e;outline:1px solid #e4cba4;outline-offset:-15px}
+.flip-cover h2{font:600 32px 'Playfair Display',serif;margin:16px}
+.flip-cover p{font:italic 14px 'Playfair Display',serif;opacity:.85}
+.flip-cover .cover-flower{font-size:36px}
+.flip-add{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#805b4e;background:#f4ead6;border:1px dashed #b99e7d}
+.flip-add b{display:block;font:600 27px 'Playfair Display',serif;margin-bottom:8px}
+.paper-cream{background-color:#f4ead6!important}.paper-ivory{background-color:#fff8e9!important}.paper-rose{background-color:#f1dfd8!important}.paper-parchment{background-color:#e8d5b8!important}.paper-wine{background-color:#eadbd4!important}
+.style-lined{background-image:repeating-linear-gradient(transparent 0 31px,#b69e8738 32px 33px)!important}
+.style-dotted{background-image:radial-gradient(#9b806052 .8px,transparent .9px)!important;background-size:17px 17px!important}
+.style-vintage{background-image:radial-gradient(ellipse at 8% 10%,#c5a47744,transparent 30%),radial-gradient(ellipse at 90% 88%,#a47a5a33,transparent 32%)!important}
 .reader-controls{display:flex;justify-content:center;align-items:center;gap:12px;color:#f7ead8;margin:14px 0;flex-wrap:wrap}
-.reader-controls button{border:1px solid #d8c2a5;background:#f6ead8;color:#69453d;border-radius:5px;padding:9px 15px}
 .paper-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .paper-choice{border:1px solid var(--line);border-radius:5px;padding:8px 5px;background:#fff8ec;font-size:11px;text-align:center}
 .paper-choice.selected{outline:2px solid var(--wine);border-color:var(--wine)}
 .paper-sample{height:34px;border-radius:3px;margin-bottom:5px;border:1px solid #c9b59b}
-@media(max-width:700px){.reader-overlay{padding:12px 7px}.reader-book{padding:7px}.reader-spread{grid-template-columns:1fr;gap:8px}.reader-page{min-height:390px;border-radius:5px!important;padding:24px 22px}.reader-page:first-child{display:none}.reader-page:last-child{box-shadow:inset 0 0 18px #72543b18}.paper-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-
-/* Physical paper-turn animation */
-.reader-spread{position:relative;transform-style:preserve-3d;overflow:visible}
-.flip-leaf{position:absolute;z-index:8;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;pointer-events:none}
-.flip-leaf.turning-next{transform:rotateY(0deg)}
-.flip-leaf.turning-prev{left:0;transform-origin:right center;transform:rotateY(-180deg)}
-.flip-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.flip-face .reader-page{height:100%;min-height:540px;border-radius:0!important}
-.flip-front{transform:rotateY(0deg);box-shadow:inset 12px 0 18px -18px #39241c}
-.flip-back{transform:rotateY(180deg);box-shadow:inset -12px 0 18px -18px #39241c}
-.flip-leaf.turning-next.animate{transform:rotateY(-180deg);transition:transform .78s cubic-bezier(.22,.7,.18,1)}
-.flip-leaf.turning-prev.animate{transform:rotateY(0deg);transition:transform .78s cubic-bezier(.22,.7,.18,1)}
-.reader-book{perspective:2200px}
-.reader-page{background-color:#f4ead6}
-.reader-page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff7e522 0%,transparent 25%,#6b49300b 100%);mix-blend-mode:multiply}
-@media(max-width:700px){
- .reader-spread{perspective:1400px}
- .flip-leaf{left:0;width:100%;transform-origin:left center}
- .flip-leaf.turning-prev{left:0;transform-origin:left center}
- .flip-face .reader-page{min-height:390px}
-}
-
+@media(max-width:700px){.reader-overlay{padding:10px 5px}.reader-book{width:98vw;height:70vh;min-height:380px;padding:7px}.reader-toolbar{font-size:13px}.reader-controls{margin:10px 0}.paper-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
 <div class="auth-gate" id="auth-gate">
@@ -407,26 +383,52 @@ function renderPaperOptions(){
  all('[data-paper-color]').forEach(b=>b.onclick=()=>{paperColor=b.dataset.paperColor;renderPaperOptions()});
  all('[data-paper-style]').forEach(b=>b.onclick=()=>{paperStyle=b.dataset.paperStyle;renderPaperOptions()});
 }
+let pageFlipInstance=null;
+function readerPageMarkup(e,n){
+ if(!e)return '<div class="page-content paper-cream style-plain"><div class="page-no">'+n+'</div></div>';
+ const photo=e.imageUrl?'<img class="reader-photo" src="'+esc(e.imageUrl)+'" alt="รูปในบันทึก">':'';
+ return '<div class="page-content paper-'+(e.paperColor||'cream')+' style-'+(e.paperStyle||'plain')+'"><div class="reader-date">'+esc(e.date)+'　'+esc(e.mood||'♡')+'</div><h3>'+esc(e.title||'A little memory')+'</h3><div class="reader-body">'+esc(e.body||'')+'</div>'+photo+'<div class="page-no">'+n+'</div><button class="btn ghost" data-edit-entry="'+esc(e.id)+'" style="margin-top:18px">แก้ไขหน้านี้</button></div>';
+}
 function openBook(id){
  const book=data.books.find(b=>b.id===id);if(!book)return;
  readerBook=id;readerPage=0;$('#reader-title').textContent=book.name;
- $('#reader-overlay').classList.add('open');renderReader();
+ $('#reader-overlay').classList.add('open');
+ buildRealBook(book);
+}
+function buildRealBook(book){
+ const host=$('#reader-spread');
+ if(pageFlipInstance){try{pageFlipInstance.destroy()}catch(e){}pageFlipInstance=null}
+ const entries=data.entries.filter(e=>e.book===readerBook).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ let pages='<div class="page" data-density="hard"><div class="flip-cover"><div class="cover-flower">✧</div><h2>'+esc(book.name)+'</h2><p>A little collection of my stories</p><div style="margin-top:36px;font-size:12px">OPEN YOUR STORY</div></div></div>';
+ entries.forEach((e,i)=>{pages+='<div class="page">'+readerPageMarkup(e,i+1)+'</div>'});
+ pages+='<div class="page"><div class="flip-add" id="reader-add"><div><b>＋ เพิ่มบันทึกใหม่</b><span>เขียนเรื่องราวลงในสมุดเล่มนี้</span><p>✧</p></div></div></div>';
+ pages+='<div class="page" data-density="hard"><div class="flip-cover" style="background:linear-gradient(135deg,#56342f,#805047)"><div class="cover-flower">♡</div><h2 style="font-size:24px">The End</h2><p>Made of little moments</p></div></div>';
+ host.innerHTML=pages;
+ if(typeof St==='undefined'||!St.PageFlip){
+   host.innerHTML='<div class="page"><div class="page-content">ไม่สามารถโหลดระบบพลิกกระดาษได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่</div></div>';return;
+ }
+ pageFlipInstance=new St.PageFlip(host,{
+  width:420,height:560,size:'stretch',minWidth:280,maxWidth:560,minHeight:360,maxHeight:720,
+  drawShadow:true,flippingTime:1000,usePortrait:true,startPage:0,autoSize:true,
+  maxShadowOpacity:.48,showCover:true,mobileScrollSupport:false,clickEventForward:true,
+  swipeDistance:30,showPageCorners:true
+ });
+ pageFlipInstance.loadFromHTML(Array.from(host.querySelectorAll('.page')));
+ pageFlipInstance.on('flip',e=>{
+  readerPage=e.data||0;
+  $('#reader-counter').textContent='หน้า '+Math.max(1,readerPage)+' / '+(entries.length+2);
+ });
+ $('#reader-counter').textContent='ปกสมุด · ลากมุมกระดาษเพื่อเปิด';
+ $('#reader-prev').disabled=true;$('#reader-next').disabled=false;
+ host.onclick=e=>{
+  const add=e.target.closest('#reader-add');
+  if(add){closeReader();go('write');fillBooks();$('#entry-book').value=readerBook;editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions();return}
+  const edit=e.target.closest('[data-edit-entry]');
+  if(edit){const id=edit.dataset.editEntry;closeReader();window.editEntry(id)}
+ };
 }
 function renderReader(){
- const entries=data.entries.filter(e=>e.book===readerBook).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
- const total=Math.max(1,Math.ceil(entries.length/2)+1);
- readerPage=Math.max(0,Math.min(readerPage,total-1));
- const left=entries[readerPage*2],right=entries[readerPage*2+1];
- const page=(e,n)=>{if(!e)return '<div class="reader-page paper-cream style-plain"><div class="page-no">'+n+'</div></div>';
- const color='paper-'+(e.paperColor||'cream'),style='style-'+(e.paperStyle||'plain'),photo=e.imageUrl?'<img class="reader-photo" src="'+esc(e.imageUrl)+'" alt="รูปในบันทึก">':'';
- return '<article class="reader-page '+color+' '+style+'"><div class="reader-date">'+esc(e.date)+'　'+esc(e.mood||'♡')+'</div><h3>'+esc(e.title||'A little memory')+'</h3><div class="reader-body">'+esc(e.body||'')+'</div>'+photo+'<div class="page-no">'+n+'</div><button class="btn ghost" style="margin-top:18px" onclick="editEntry(\''+esc(e.id)+'\');closeReader()">แก้ไขหน้านี้</button></article>'};
- let html=page(left,readerPage*2+1);
- html+=right?page(right,readerPage*2+2):'<div class="reader-page reader-add" id="reader-add"><div><b>＋ เพิ่มบันทึกใหม่</b><span>เขียนเรื่องราวลงในสมุดเล่มนี้</span><p>✧</p></div></div>';
- if(entries.length===0)html='<div class="reader-page reader-add" id="reader-add"><div><b>＋ เริ่มเขียนบันทึกแรก</b><span>สมุดเล่มนี้ยังว่างอยู่</span><p>✧</p></div></div><div class="reader-page paper-cream style-vintage"><div class="page-no">♡</div></div>';
- $('#reader-spread').innerHTML=html;
- const add=$('#reader-add');if(add)add.onclick=()=>{closeReader();go('write');fillBooks();$('#entry-book').value=readerBook;editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions();};
- $('#reader-counter').textContent='หน้า '+(readerPage+1)+' / '+total;
- $('#reader-prev').disabled=readerPage===0;$('#reader-next').disabled=readerPage>=total-1;
+ const book=data.books.find(b=>b.id===readerBook);if(book)buildRealBook(book);
 }
 function closeReader(){$('#reader-overlay').classList.remove('open')}
 $('#reader-close').onclick=closeReader;
@@ -449,8 +451,8 @@ function turnReader(direction){
  requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('animate')));
  setTimeout(()=>{readerPage=target;renderReader()},790);
 }
-$('#reader-prev').onclick=()=>turnReader(-1);
-$('#reader-next').onclick=()=>turnReader(1);
+$('#reader-prev').onclick=()=>{if(pageFlipInstance)pageFlipInstance.flipPrev()};
+$('#reader-next').onclick=()=>{if(pageFlipInstance)pageFlipInstance.flipNext()};
 $('#reader-overlay').addEventListener('click',e=>{if(e.target.id==='reader-overlay')closeReader()});
 $('#entry-book').addEventListener('change',()=>{});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page="write"]');if(b){editing=null;paperColor='cream';paperStyle='plain';renderPaperOptions()}});
